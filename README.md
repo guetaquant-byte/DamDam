@@ -52,10 +52,13 @@ brew install --cask guetaquant-byte/tap/damdam
 ### Option 2: Direct `.dmg` Download
 1. Download the latest **`DamDam-2.0.0-arm64.dmg`** from [**GitHub Releases**](https://github.com/guetaquant-byte/DamDam/releases/latest).
 2. Open the `.dmg` and drag **`DamDam.app`** into **`Applications`**.
-3. **Important (Open-Source Gatekeeper Note):** Because DamDam is an ad-hoc signed open-source build (without a paid Apple Developer ID), if macOS says *"DamDam is damaged and can't be opened"* or blocks it, run this once in Terminal:
-   ```bash
-   xattr -cr /Applications/DamDam.app
-   ```
+3. **Important (Why macOS may show a "malware / could not verify" warning):** DamDam is 100% open-source, offline, and free — it is **not** malware. Modern macOS displays *"Apple could not verify DamDam is free of malware"* for any downloaded app that isn't notarized with a paid Apple Developer ID ($99/year). To open it once:
+   - **Terminal (fastest):**
+     ```bash
+     xattr -cr /Applications/DamDam.app
+     ```
+   - **Or without Terminal:** Go to **System Settings → Privacy & Security** and click **Open Anyway**.
+   - **Or via Homebrew** (above), which handles this automatically.
 4. Launch **DamDam** from Applications:
    - On first launch, DamDam automatically downloads the ~38 MB offline Persian model (`fa.tzf`) and `silero_vad.onnx` into `~/Library/Application Support/DamDam/models`.
    - Follow the 2-step welcome guide to grant **Microphone** and **Accessibility** (for Auto-Paste / Live-Type).
