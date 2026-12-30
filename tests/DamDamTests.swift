@@ -54,6 +54,31 @@ struct DamDamTestRunner {
         hudState.setLiveText(thirtyWords)
         check(hudState.words.count == 24, "HUDState.words should cap at 24 tail tokens, got \(hudState.words.count)")
 
-        print("ALL_DAMDAM_TESTS_PASSED (4/4 suites)")
+        // 5. PersianTextNormalizer (ZWNJ, Arabic ي/ك, commas, question marks, pause punctuation)
+        let zwnjTest = PersianTextNormalizer.normalize("من نمی خواهم به خانه ای بزرگ تر بروم و كتاب ها را می خوانم", isFinal: true)
+        check(zwnjTest.contains("نمی\u{200C}خواهم"), "Expected ZWNJ in نمی\u{200C}خواهم, got: \(zwnjTest)")
+        check(zwnjTest.contains("خانه\u{200C}ای"), "Expected ZWNJ in خانه\u{200C}ای, got: \(zwnjTest)")
+        check(zwnjTest.contains("بزرگ\u{200C}تر"), "Expected ZWNJ in بزرگ\u{200C}تر, got: \(zwnjTest)")
+        check(zwnjTest.contains("کتاب\u{200C}ها"), "Expected Arabic ك->ک + ZWNJ in کتاب\u{200C}ها, got: \(zwnjTest)")
+        check(zwnjTest.contains("می\u{200C}خوانم."), "Expected ZWNJ + period in می\u{200C}خوانم., got: \(zwnjTest)")
+
+        let commaTest = PersianTextNormalizer.normalize("من رفتم ولی او نبود", isFinal: true)
+        check(commaTest == "من رفتم، ولی او نبود.", "Expected comma & period, got: \(commaTest)")
+
+        let questionTest = PersianTextNormalizer.normalize("چطور می توانم این را نصب کنم", isFinal: true)
+        check(questionTest == "چطور می\u{200C}توانم این را نصب کنم؟", "Expected question mark, got: \(questionTest)")
+
+        let pauseWords = [
+            TinyWord(text: "سلام", start: 0.0, end: 0.4, join: false),
+            TinyWord(text: "خوبی", start: 1.1, end: 1.5, join: false),
+            TinyWord(text: "چخبر", start: 1.6, end: 2.0, join: false),
+        ]
+        let pauseJoined = PersianTextNormalizer.joinWordsWithPauses(pauseWords, smartPersian: true, isFinal: true)
+        check(pauseJoined.hasPrefix("سلام،"), "Expected pause comma after سلام, got: \(pauseJoined)")
+
+        let englishPass = PersianTextNormalizer.normalize("Hello world", isFinal: true)
+        check(englishPass == "Hello world", "Pure English should remain untouched, got: \(englishPass)")
+
+        print("ALL_DAMDAM_TESTS_PASSED (5/5 suites)")
     }
 }

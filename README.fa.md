@@ -57,7 +57,7 @@ brew install --cask guetaquant-byte/tap/damdam
 
 ### روش دوم: دانلود مستقیم `.dmg`
 
-1. آخرین فایل **`DamDam-1.9.4-arm64.dmg`** را از بخش [**Releases**](https://github.com/guetaquant-byte/DamDam/releases/latest) دانلود کنید.
+1. آخرین فایل **`DamDam-2.0.0-arm64.dmg`** را از بخش [**Releases**](https://github.com/guetaquant-byte/DamDam/releases/latest) دانلود کنید.
 2. فایل `.dmg` را باز کرده و **`DamDam.app`** را داخل **`Applications`** بکشید.
 3. **نکته مهم Gatekeeper مک:** چون این پروژه متن‌باز است و امضای پولی اپل ندارد، اگر مک هنگام باز کردن خطای امنیتی داد، یک بار دستور زیر را در Terminal بزنید:
 

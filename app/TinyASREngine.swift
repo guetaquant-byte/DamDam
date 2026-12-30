@@ -105,6 +105,7 @@ final class TinyASREngine {
 
     private let queue = DispatchQueue(label: "local.damdam.asr", qos: .userInteractive)
     private let decoder = JSONDecoder()
+    var smartPersianEnabled: Bool = true
 
     var onPartial: ((UInt64, String) -> Void)?
     var onFinal: ((UInt64, String) -> Void)?
@@ -366,7 +367,11 @@ final class TinyASREngine {
             if let ptr = tinyasr_session_finish(s) {
                 self.processEvents(sessionID: sessionID, jsonStr: String(cString: ptr))
             }
-            let finalText = Self.joinWords(self.committedWords + self.partialWords).trimmingCharacters(in: .whitespacesAndNewlines)
+            let finalText = PersianTextNormalizer.joinWordsWithPauses(
+                self.committedWords + self.partialWords,
+                smartPersian: self.smartPersianEnabled,
+                isFinal: true
+            ).trimmingCharacters(in: .whitespacesAndNewlines)
             tinyasr_session_free(s)
             self.activeSession = nil
             self.committedWords.removeAll()
@@ -420,7 +425,11 @@ final class TinyASREngine {
         }
 
         if changed {
-            let text = Self.joinWords(committedWords + partialWords).trimmingCharacters(in: .whitespacesAndNewlines)
+            let text = PersianTextNormalizer.joinWordsWithPauses(
+                committedWords + partialWords,
+                smartPersian: smartPersianEnabled,
+                isFinal: false
+            ).trimmingCharacters(in: .whitespacesAndNewlines)
             DispatchQueue.main.async { [weak self] in
                 self?.onPartial?(sessionID, text)
             }

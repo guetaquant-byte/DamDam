@@ -249,9 +249,9 @@ final class WelcomeWindowController: NSWindowController, NSWindowDelegate {
         win.titlebarAppearsTransparent = true
         win.titleVisibility = .hidden
         win.isMovableByWindowBackground = true
-        win.level = .normal
+        win.level = .floating
         win.hidesOnDeactivate = false
-        win.collectionBehavior = [.moveToActiveSpace]
+        win.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
         win.center()
         win.isReleasedWhenClosed = false
 
@@ -265,6 +265,7 @@ final class WelcomeWindowController: NSWindowController, NSWindowDelegate {
                 self?.startPolling()
             },
             onOpenAX: { [weak self] in
+                win.level = .normal
                 if let screen = win.screen ?? NSScreen.main {
                     let vf = screen.visibleFrame
                     win.setFrameOrigin(NSPoint(x: vf.maxX - win.frame.width - 20, y: vf.minY + 24))
@@ -306,27 +307,32 @@ final class WelcomeWindowController: NSWindowController, NSWindowDelegate {
 
     func refreshAndFocus() {
         state.refresh()
+        window?.level = .floating
         window?.orderFrontRegardless()
         window?.makeKeyAndOrderFront(nil)
         NSApp.activate()
         startPolling()
         // Re-assert focus after macOS finishes dismissing its native Microphone TCC alert
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
-            guard let self = self else { return }
-            self.state.refresh()
-            self.window?.orderFrontRegardless()
-            self.window?.makeKeyAndOrderFront(nil)
-            NSApp.activate()
+        for delay in [0.25, 0.65] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+                guard let self = self else { return }
+                self.state.refresh()
+                self.window?.level = .floating
+                self.window?.orderFrontRegardless()
+                self.window?.makeKeyAndOrderFront(nil)
+                NSApp.activate()
+            }
         }
     }
 
     func show(hotkeyLabel: String) {
         state.hotkeyLabel = hotkeyLabel
         state.refresh()
+        window?.level = .floating
         window?.hidesOnDeactivate = false
         window?.center()
         window?.makeKeyAndOrderFront(nil)
-        NSApp.activate(ignoringOtherApps: true)
+        NSApp.activate()
         startPolling()
     }
 
@@ -338,10 +344,9 @@ final class WelcomeWindowController: NSWindowController, NSWindowDelegate {
             self.state.refresh()
             if prevStep == .microphone && self.state.step == .accessibility {
                 self.refreshAndFocus()
-            }
-            if self.window?.isVisible != true {
-                self.pollTimer?.invalidate()
-                self.pollTimer = nil
+            } else if prevStep == .accessibility && self.state.step == .done {
+                self.window?.center()
+                self.refreshAndFocus()
             }
         }
     }

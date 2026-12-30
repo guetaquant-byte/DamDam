@@ -18,6 +18,7 @@ swiftc -O -target arm64-apple-macos14.0 \
   -I "$ROOT/tinyasr/include" \
   -import-objc-header "$APP_SRC/DamDam-Bridging-Header.h" \
   "$APP_SRC/TinyASREngine.swift" \
+  "$APP_SRC/PersianTextNormalizer.swift" \
   "$APP_SRC/SoundFeedback.swift" \
   "$APP_SRC/HUDWindow.swift" \
   "$ROOT/tests/DamDamTests.swift" \

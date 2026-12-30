@@ -54,7 +54,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         } else if asr.modelExists(.lombalo) {
             selectedModel = .lombalo
         } else {
-            selectedModel = .enFa
+            selectedModel = .fa
         }
         if let l = defaults.string(forKey: "enFaLang"), let lm = EnFaLanguageMode(rawValue: l) {
             enFaLangMode = lm
@@ -69,6 +69,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             SoundFeedback.shared.enabled = defaults.bool(forKey: "soundEnabled")
         } else {
             SoundFeedback.shared.enabled = true
+        }
+        if defaults.object(forKey: "smartPersianEnabled") != nil {
+            asr.smartPersianEnabled = defaults.bool(forKey: "smartPersianEnabled")
+        } else {
+            asr.smartPersianEnabled = true
         }
         syncMenuState()
     }
@@ -88,6 +93,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             onSelectEnFaLang: { [weak self] lm in self?.setEnFaLang(lm) },
             onSelectHotkey: { [weak self] hc in self?.setHotkey(hc) },
             onToggleLiveType: { [weak self] on in self?.setLiveType(on) },
+            onToggleSmartPersian: { [weak self] on in self?.setSmartPersian(on) },
             onToggleSound: { [weak self] on in self?.setSound(on) },
             onOpenMic: { [weak self] in self?.closePopover(); self?.openMicSettings() },
             onOpenAX: { [weak self] in self?.closePopover(); self?.openAXSettings() },
@@ -138,6 +144,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menuState.installedModels = installed
         menuState.hotkey = hotkey.choice
         menuState.liveTypeEnabled = (outputMode == .liveType)
+        menuState.smartPersianEnabled = asr.smartPersianEnabled
         menuState.soundEnabled = SoundFeedback.shared.enabled
         menuState.lastDictation = lastDictation
         menuState.refreshPermissions()
@@ -360,6 +367,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func setLiveType(_ on: Bool) {
         outputMode = on ? .liveType : .hudPaste
         defaults.set(outputMode.rawValue, forKey: "outputMode")
+        syncMenuState()
+    }
+
+    private func setSmartPersian(_ on: Bool) {
+        asr.smartPersianEnabled = on
+        defaults.set(on, forKey: "smartPersianEnabled")
         syncMenuState()
     }
 

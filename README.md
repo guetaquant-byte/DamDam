@@ -50,7 +50,7 @@ brew install --cask guetaquant-byte/tap/damdam
 *(Automatically handles Gatekeeper quarantine attributes.)*
 
 ### Option 2: Direct `.dmg` Download
-1. Download the latest **`DamDam-1.9.4-arm64.dmg`** from [**GitHub Releases**](https://github.com/guetaquant-byte/DamDam/releases/latest).
+1. Download the latest **`DamDam-2.0.0-arm64.dmg`** from [**GitHub Releases**](https://github.com/guetaquant-byte/DamDam/releases/latest).
 2. Open the `.dmg` and drag **`DamDam.app`** into **`Applications`**.
 3. **Important (Open-Source Gatekeeper Note):** Because DamDam is an ad-hoc signed open-source build (without a paid Apple Developer ID), if macOS says *"DamDam is damaged and can't be opened"* or blocks it, run this once in Terminal:
    ```bash

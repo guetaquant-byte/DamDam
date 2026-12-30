@@ -2,6 +2,13 @@
 
 All notable changes to **DamDam (دَمدَم)** are documented in this file.
 
+## [2.0.0] — 2026-12-30
+### Added
+- **Smart Persian ZWNJ (نیم‌فاصله) & Punctuation (`PersianTextNormalizer`):** 100% offline, <0.1ms normalization inserting standard ZWNJ (`می‌روم`, `نمی‌خواهم`, `کتاب‌ها`, `بزرگ‌تر`, `خانه‌ای`), normalizing Arabic `ي/ك` to Persian `ی/ک`, and adding smart commas (`،`) from speech pauses and clause connectors plus `?`/`؟` and `.` at sentence ends, with a toggle in the menu bar.
+### Fixed
+- **Welcome Guide Mic → Accessibility Transition:** Elevated the Welcome window to `.floating` during onboarding and re-asserted focus after macOS dismisses the Microphone TCC prompt so Step 2 (Accessibility) never gets buried behind other apps.
+- **Fresh-Install Default Model:** Defaulted fresh installs to the fastest Persian model (`fa`).
+
 ## [1.9.4] — 2026-12-30
 ### Added
 - **Zero-Config First-Run Model Auto-Download:** Fresh `.dmg` installs now automatically download the default Persian speech model (`fa.tzf.gz`, ~38 MB) and `silero_vad.onnx.gz` (plus `tinylid.bin.gz` for `en-fa`) on first launch.

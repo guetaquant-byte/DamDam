@@ -14,6 +14,7 @@ final class MenuBarState: ObservableObject {
     @Published var downloadingModel: TinyModelKind? = nil
     @Published var hotkey: HotkeyChoice = .rightOption
     @Published var liveTypeEnabled: Bool = false
+    @Published var smartPersianEnabled: Bool = true
     @Published var soundEnabled: Bool = true
     @Published var micOK: Bool = false
     @Published var axOK: Bool = false
@@ -32,6 +33,7 @@ struct MenuBarPopoverView: View {
     var onSelectEnFaLang: (EnFaLanguageMode) -> Void
     var onSelectHotkey: (HotkeyChoice) -> Void
     var onToggleLiveType: (Bool) -> Void
+    var onToggleSmartPersian: (Bool) -> Void
     var onToggleSound: (Bool) -> Void
     var onOpenMic: () -> Void
     var onOpenAX: () -> Void
@@ -123,6 +125,11 @@ struct MenuBarPopoverView: View {
                     icon: "character.cursor.ibeam",
                     title: "تایپ زنده داخل فیلد",
                     isOn: Binding(get: { state.liveTypeEnabled }, set: { onToggleLiveType($0) })
+                )
+                toggleRow(
+                    icon: "text.badge.checkmark",
+                    title: "نیم‌فاصله و ویرگول خودکار",
+                    isOn: Binding(get: { state.smartPersianEnabled }, set: { onToggleSmartPersian($0) })
                 )
             }
 
