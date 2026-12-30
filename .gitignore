@@ -1,0 +1,8 @@
+build/
+dist/
+tinyasr/
+*.dmg
+*.sha256
+.DS_Store
+*.iconset/
+assets/DamDamIconSource.jpg
