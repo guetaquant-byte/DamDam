@@ -1,0 +1,49 @@
+name: macOS CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache TinyASR static library
+        id: cache-tinyasr
+        uses: actions/cache@v4
+        with:
+          path: tinyasr
+          key: macos-15-tinyasr-v1
+
+      - name: Build TinyASR if cache miss
+        if: steps.cache-tinyasr.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 https://github.com/dkaraush/tinyasr.git tinyasr
+          cd tinyasr && cargo build --release
+
+      - name: Run DamDam unit tests
+        run: |
+          chmod +x scripts/run_tests.sh
+          ./scripts/run_tests.sh
+
+      - name: Build & sign DamDam.app
+        run: |
+          mkdir -p build/DamDam.app/Contents/MacOS build/DamDam.app/Contents/Resources
+          cp app/Info.plist build/DamDam.app/Contents/Info.plist
+          cp assets/AppIcon.icns build/DamDam.app/Contents/Resources/AppIcon.icns
+          swiftc -O -target arm64-apple-macos14.0 \
+            -I tinyasr/include \
+            -import-objc-header app/DamDam-Bridging-Header.h \
+            app/*.swift \
+            tinyasr/target/release/libtinyasr.a \
+            -framework AppKit -framework AVFoundation -framework SwiftUI -framework Carbon -framework ApplicationServices \
+            -lc++ -o build/DamDam.app/Contents/MacOS/DamDam
+          codesign --force --deep --options runtime --entitlements app/entitlements.plist --sign - build/DamDam.app
+          codesign --verify --deep --strict build/DamDam.app

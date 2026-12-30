@@ -16,6 +16,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/guetaquant-byte/DamDam/actions/workflows/ci.yml"><img src="https://github.com/guetaquant-byte/DamDam/actions/workflows/ci.yml/badge.svg" alt="macOS CI" /></a>
   <a href="https://github.com/guetaquant-byte/DamDam/releases/latest"><img src="https://img.shields.io/badge/دانلود-macOS%20DMG-blue?style=for-the-badge&logo=apple" alt="دانلود DMG" /></a>
   <img src="https://img.shields.io/badge/macOS-14.0%2B%20(Apple%20Silicon)-black?style=for-the-badge" alt="macOS 14+" />
   <img src="https://img.shields.io/badge/حریم%20خصوصی-۱۰۰٪%20آفلاین-brightgreen?style=for-the-badge" alt="۱۰۰٪ آفلاین" />
@@ -42,7 +43,19 @@
 
 ---
 
-## دانلود و نصب (`.dmg`)
+## دانلود و نصب
+
+### روش اول: نصب با Homebrew (پیشنهادی)
+
+<div dir="ltr">
+
+```bash
+brew install --cask guetaquant-byte/tap/damdam
+```
+
+</div>
+
+### روش دوم: دانلود مستقیم `.dmg`
 
 1. آخرین فایل **`DamDam-1.9.4-arm64.dmg`** را از بخش [**Releases**](https://github.com/guetaquant-byte/DamDam/releases/latest) دانلود کنید.
 2. فایل `.dmg` را باز کرده و **`DamDam.app`** را داخل **`Applications`** بکشید.

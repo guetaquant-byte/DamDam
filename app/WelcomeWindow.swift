@@ -308,7 +308,7 @@ final class WelcomeWindowController: NSWindowController, NSWindowDelegate {
         state.refresh()
         window?.orderFrontRegardless()
         window?.makeKeyAndOrderFront(nil)
-        NSRunningApplication.current.activate(options: [.activateAllWindows, .activateIgnoringOtherApps])
+        NSApp.activate()
         startPolling()
         // Re-assert focus after macOS finishes dismissing its native Microphone TCC alert
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
@@ -316,7 +316,7 @@ final class WelcomeWindowController: NSWindowController, NSWindowDelegate {
             self.state.refresh()
             self.window?.orderFrontRegardless()
             self.window?.makeKeyAndOrderFront(nil)
-            NSRunningApplication.current.activate(options: [.activateAllWindows, .activateIgnoringOtherApps])
+            NSApp.activate()
         }
     }
 

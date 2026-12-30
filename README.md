@@ -14,6 +14,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/guetaquant-byte/DamDam/actions/workflows/ci.yml"><img src="https://github.com/guetaquant-byte/DamDam/actions/workflows/ci.yml/badge.svg" alt="macOS CI" /></a>
   <a href="https://github.com/guetaquant-byte/DamDam/releases/latest"><img src="https://img.shields.io/badge/Download-macOS%20DMG-blue?style=for-the-badge&logo=apple" alt="Download DMG" /></a>
   <img src="https://img.shields.io/badge/macOS-14.0%2B%20(Apple%20Silicon)-black?style=for-the-badge" alt="macOS 14+" />
   <img src="https://img.shields.io/badge/Privacy-100%25%20Offline-brightgreen?style=for-the-badge" alt="100% Offline" />
@@ -40,8 +41,15 @@
 
 ---
 
-## Download & Install (`.dmg`)
+## Download & Install
 
+### Option 1: Homebrew (Recommended)
+```bash
+brew install --cask guetaquant-byte/tap/damdam
+```
+*(Automatically handles Gatekeeper quarantine attributes.)*
+
+### Option 2: Direct `.dmg` Download
 1. Download the latest **`DamDam-1.9.4-arm64.dmg`** from [**GitHub Releases**](https://github.com/guetaquant-byte/DamDam/releases/latest).
 2. Open the `.dmg` and drag **`DamDam.app`** into **`Applications`**.
 3. **Important (Open-Source Gatekeeper Note):** Because DamDam is an ad-hoc signed open-source build (without a paid Apple Developer ID), if macOS says *"DamDam is damaged and can't be opened"* or blocks it, run this once in Terminal:
@@ -64,6 +72,20 @@ DamDam is made possible by these open-source projects, models, and native framew
 - **[snakers4/silero-vad](https://github.com/snakers4/silero-vad)** — Silero Voice Activity Detection (`MIT`)
 - **[rastikerdar/vazirmatn](https://github.com/rastikerdar/vazirmatn)** — Vazirmatn Persian typography (`SIL OFL-1.1`, optional with native macOS fallback)
 - **Apple macOS Frameworks** — `Swift`, `SwiftUI`, `AppKit`, `AVFoundation`, `Carbon`, `ApplicationServices`, `QuartzCore`
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Mic["Microphone (AVAudioEngine)"] --> AC["AudioCapture\n16kHz PCM + dB & Pitch"]
+    AC --> ASR["TinyASR + Silero VAD\n(100% Local C/Rust)"]
+    AC --> Phys["VoicePhysicsModel\n(60/120fps Springs)"]
+    Phys --> HUD["DamDamFaceCanvas\n(Liquid Glass Notch HUD)"]
+    ASR --> HUD
+    ASR --> TI["TextInserter\n(Auto-Paste / Live Type)"]
+```
 
 ---
 
