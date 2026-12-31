@@ -11,7 +11,7 @@ if [ ! -f "$ROOT/tinyasr/target/release/libtinyasr.a" ]; then
     rm -rf "$ROOT/tinyasr"
     git clone --depth 1 https://github.com/dkaraush/tinyasr.git "$ROOT/tinyasr"
   fi
-  (cd "$ROOT/tinyasr" && cargo build --release)
+  (cd "$ROOT/tinyasr" && cargo build --release --features c-api)
 fi
 
 pkill -9 -x DamDam || true

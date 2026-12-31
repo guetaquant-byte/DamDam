@@ -16,20 +16,20 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Cache TinyASR static library
         id: cache-tinyasr
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: tinyasr
-          key: macos-15-tinyasr-v1
+          key: macos-15-tinyasr-v2
 
       - name: Build TinyASR if cache miss
         if: steps.cache-tinyasr.outputs.cache-hit != 'true'
         run: |
           git clone --depth 1 https://github.com/dkaraush/tinyasr.git tinyasr
-          cd tinyasr && cargo build --release
+          cd tinyasr && cargo build --release --features c-api
 
       - name: Run DamDam unit tests
         run: |

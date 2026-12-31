@@ -102,7 +102,7 @@ cd DamDam
 ./build.sh
 ```
 
-`build.sh` automatically clones and compiles `tinyasr` (`cargo build --release`) if needed, compiles the Swift app, signs it with hardened runtime entitlements, installs it to `/Applications/DamDam.app`, and launches it.
+`build.sh` automatically clones and compiles `tinyasr` (`cargo build --release --features c-api`) if needed, compiles the Swift app, signs it with hardened runtime entitlements, installs it to `/Applications/DamDam.app`, and launches it.
 
 To create a distributable `.dmg` and `.sha256`:
 ```bash
